@@ -1,0 +1,463 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Booking Servis - Bengkel WYJA</title>
+
+  <!-- Memanggil CSS dari file style.html -->
+  <style>
+    <?!= include('style'); ?>
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER: Identitas dan informasi bengkel -->
+  <header>
+    <div class="header-content">
+      <h1>Bengkel WYJA</h1>
+      <p>Servis Motor dan Perbaikan Umum</p>
+    </div>
+  </header>
+
+
+  <!-- MAIN: Bagian utama formulir servis -->
+  <main>
+    <section class="form-container">
+
+      <div class="form-heading">
+        <h2>Formulir Servis Motor</h2>
+        <p>
+          Silakan lengkapi data berikut untuk melakukan booking
+          servis atau mencatat kendaraan yang datang langsung.
+        </p>
+      </div>
+
+
+      <!-- FORM: novalidate digunakan untuk validasi JavaScript mandiri -->
+      <form id="formServis" novalidate>
+
+        <!-- 1. Status Pengisi -->
+        <div class="form-group">
+          <label for="statusPengisi">Status Pengisi *</label>
+
+          <select id="statusPengisi" name="pengisi">
+            <option value="">-- Pilih Status Pengisi --</option>
+            <option value="Pelanggan (Booking Online)">
+              Pelanggan (Booking Online)
+            </option>
+            <option value="Mekanik (Input di Bengkel)">
+              Mekanik (Input di Bengkel)
+            </option>
+          </select>
+
+          <small class="error-message" id="errorStatus"></small>
+        </div>
+
+
+        <!-- 2. Nama Pelanggan -->
+        <div class="form-group">
+          <label for="namaPelanggan">Nama Pelanggan *</label>
+
+          <input
+            type="text"
+            id="namaPelanggan"
+            name="nama"
+            placeholder="Contoh: Budi Santoso"
+          >
+
+          <small class="error-message" id="errorNama"></small>
+        </div>
+
+
+        <!-- 3. Nomor WhatsApp -->
+        <div class="form-group">
+          <label for="nomorWhatsApp">Nomor WhatsApp *</label>
+
+          <input
+            type="tel"
+            id="nomorWhatsApp"
+            name="whatsapp"
+            placeholder="Contoh: 081234567890"
+            inputmode="numeric"
+          >
+
+          <small class="error-message" id="errorWhatsApp"></small>
+        </div>
+
+
+        <!-- 4. Plat Nomor dan Tipe Motor -->
+        <div class="form-group">
+          <label for="kendaraan">Plat Nomor & Tipe Motor *</label>
+
+          <input
+            type="text"
+            id="kendaraan"
+            name="motor"
+            placeholder="Contoh: AA 1234 XY - Yamaha NMAX 2021"
+          >
+
+          <small class="error-message" id="errorMotor"></small>
+        </div>
+
+
+        <!-- 5. Tanggal Booking Servis -->
+        <div class="form-group">
+          <label for="tanggalBooking">Tanggal Booking Servis *</label>
+
+          <input
+            type="date"
+            id="tanggalBooking"
+            name="tanggal"
+          >
+
+          <small class="error-message" id="errorTanggal"></small>
+        </div>
+
+
+        <!-- 6. Jenis Layanan Servis -->
+        <div class="form-group">
+          <label for="jenisLayanan">Jenis Layanan Servis *</label>
+
+          <select id="jenisLayanan" name="layanan">
+            <option value="">-- Pilih Jenis Layanan --</option>
+            <option value="Servis Ringan & Ganti Oli">
+              Servis Ringan & Ganti Oli
+            </option>
+            <option value="Servis Besar / Tune Up">
+              Servis Besar / Tune Up
+            </option>
+            <option value="Perbaikan Rem / Kaki-kaki">
+              Perbaikan Rem / Kaki-kaki
+            </option>
+            <option value="Perbaikan Kelistrikan">
+              Perbaikan Kelistrikan
+            </option>
+            <option value="Pengecekan Keluhan Khusus">
+              Pengecekan Keluhan Khusus
+            </option>
+          </select>
+
+          <small class="error-message" id="errorLayanan"></small>
+        </div>
+
+
+        <!-- 7. Detail Keluhan Motor -->
+        <div class="form-group">
+          <label for="detailKeluhan">Detail Keluhan Motor *</label>
+
+          <textarea
+            id="detailKeluhan"
+            name="keluhan"
+            rows="4"
+            placeholder="Contoh: Motor terasa kurang bertenaga dan mengeluarkan suara kasar saat mesin dinyalakan."
+          ></textarea>
+
+          <small class="error-message" id="errorKeluhan"></small>
+        </div>
+
+
+        <!-- Pesan sukses dan gagal -->
+        <div id="pesanSukses" class="success-message" role="status" aria-live="polite"></div>
+        <div id="pesanGagal" class="error-notice" role="alert" aria-live="assertive"></div>
+
+
+        <!-- Tombol kirim formulir -->
+        <button type="submit" id="tombolSubmit">
+          Kirim Data Servis
+        </button>
+
+        <p class="required-info">* Wajib diisi</p>
+
+      </form>
+    </section>
+  </main>
+
+
+  <!-- FOOTER: Informasi penutup bengkel -->
+  <footer>
+    <p>&copy; 2026 Bengkel WYJA. Servis Motor dan Perbaikan Umum.</p>
+  </footer>
+
+
+  <script>
+
+    // Mengambil elemen formulir
+    const form = document.getElementById('formServis');
+    const tombolSubmit = document.getElementById('tombolSubmit');
+
+    // Mengambil elemen pesan sukses dan gagal
+    const pesanSukses = document.getElementById('pesanSukses');
+    const pesanGagal = document.getElementById('pesanGagal');
+
+    // Menyimpan daftar field dan pesan error masing-masing
+    const fields = [
+      {
+        id: 'statusPengisi',
+        errorId: 'errorStatus'
+      },
+      {
+        id: 'namaPelanggan',
+        errorId: 'errorNama'
+      },
+      {
+        id: 'nomorWhatsApp',
+        errorId: 'errorWhatsApp'
+      },
+      {
+        id: 'kendaraan',
+        errorId: 'errorMotor'
+      },
+      {
+        id: 'tanggalBooking',
+        errorId: 'errorTanggal'
+      },
+      {
+        id: 'jenisLayanan',
+        errorId: 'errorLayanan'
+      },
+      {
+        id: 'detailKeluhan',
+        errorId: 'errorKeluhan'
+      }
+    ];
+
+
+    // Mengambil tanggal hari ini sesuai waktu lokal browser
+    function getTanggalHariIni() {
+      const sekarang = new Date();
+
+      const tahun = sekarang.getFullYear();
+      const bulan = String(sekarang.getMonth() + 1).padStart(2, '0');
+      const hari = String(sekarang.getDate()).padStart(2, '0');
+
+      return `${tahun}-${bulan}-${hari}`;
+    }
+
+
+    // Mengatur tanggal minimal agar tidak memilih tanggal yang sudah lewat
+    document.getElementById('tanggalBooking').min = getTanggalHariIni();
+
+
+    // Menghapus pesan error dari satu field
+    function hapusError(field) {
+      const errorElement = document.getElementById(field.errorId);
+
+      errorElement.textContent = '';
+      document.getElementById(field.id).classList.remove('input-error');
+    }
+
+
+    // Menampilkan pesan error pada field yang bermasalah
+    function tampilkanError(field, pesan) {
+      const errorElement = document.getElementById(field.errorId);
+
+      errorElement.textContent = pesan;
+      document.getElementById(field.id).classList.add('input-error');
+    }
+
+
+    // Validasi seluruh field sebelum data dikirim ke server
+    function validasiForm() {
+
+      let valid = true;
+
+      // Membersihkan pesan error sebelumnya
+      fields.forEach(function(field) {
+        hapusError(field);
+      });
+
+      // Mengambil nilai semua input
+      const status = document.getElementById('statusPengisi').value.trim();
+      const nama = document.getElementById('namaPelanggan').value.trim();
+      const whatsapp = document.getElementById('nomorWhatsApp').value.trim();
+      const motor = document.getElementById('kendaraan').value.trim();
+      const tanggal = document.getElementById('tanggalBooking').value;
+      const layanan = document.getElementById('jenisLayanan').value.trim();
+      const keluhan = document.getElementById('detailKeluhan').value.trim();
+
+
+      // Validasi status pengisi
+      if (!status) {
+        tampilkanError(fields[0], 'Silakan pilih status pengisi.');
+        valid = false;
+      }
+
+
+      // Validasi nama pelanggan
+      if (!nama) {
+        tampilkanError(fields[1], 'Nama pelanggan wajib diisi.');
+        valid = false;
+      }
+
+
+      // Validasi nomor WhatsApp
+      const polaWhatsApp = /^(08|62)[0-9]{8,11}$/;
+
+      if (!whatsapp) {
+        tampilkanError(fields[2], 'Nomor WhatsApp wajib diisi.');
+        valid = false;
+      } else if (!polaWhatsApp.test(whatsapp)) {
+        tampilkanError(
+          fields[2],
+          'Nomor WhatsApp harus 10-13 digit angka dan diawali 08 atau 62.'
+        );
+        valid = false;
+      }
+
+
+      // Validasi plat nomor dan tipe motor
+      if (!motor) {
+        tampilkanError(fields[3], 'Plat nomor dan tipe motor wajib diisi.');
+        valid = false;
+      }
+
+
+      // Validasi tanggal booking
+      if (!tanggal) {
+        tampilkanError(fields[4], 'Tanggal booking servis wajib diisi.');
+        valid = false;
+      } else if (tanggal < getTanggalHariIni()) {
+        tampilkanError(fields[4], 'Tanggal servis tidak boleh berada di masa lalu.');
+        valid = false;
+      }
+
+
+      // Validasi jenis layanan
+      if (!layanan) {
+        tampilkanError(fields[5], 'Silakan pilih jenis layanan servis.');
+        valid = false;
+      }
+
+
+      // Validasi detail keluhan minimal 10 karakter
+      if (!keluhan) {
+        tampilkanError(fields[6], 'Detail keluhan motor wajib diisi.');
+        valid = false;
+      } else if (keluhan.length < 10) {
+        tampilkanError(
+          fields[6],
+          'Detail keluhan motor minimal 10 karakter.'
+        );
+        valid = false;
+      }
+
+      return valid;
+    }
+
+
+    // Memeriksa ulang field ketika pengguna memperbaiki isian
+    fields.forEach(function(field) {
+
+      const input = document.getElementById(field.id);
+
+      input.addEventListener('input', function() {
+        hapusError(field);
+
+        // Validasi kembali ketika formulir pernah dikirim
+        if (form.dataset.pernahDikirim === 'true') {
+          validasiForm();
+        }
+      });
+
+      input.addEventListener('change', function() {
+        hapusError(field);
+
+        if (form.dataset.pernahDikirim === 'true') {
+          validasiForm();
+        }
+      });
+
+    });
+
+
+    // Menangani proses pengiriman formulir
+    form.addEventListener('submit', function(event) {
+
+      // Mencegah halaman dimuat ulang saat formulir dikirim
+      event.preventDefault();
+
+      // Menandai bahwa pengguna sudah mencoba mengirim formulir
+      form.dataset.pernahDikirim = 'true';
+
+      // Menghapus pesan sebelumnya
+      pesanSukses.textContent = '';
+      pesanGagal.textContent = '';
+
+      // Menjalankan validasi sebelum mengirim data
+      if (!validasiForm()) {
+        return;
+      }
+
+
+      // Mengambil data formulir
+      const data = {
+        pengisi: document.getElementById('statusPengisi').value.trim(),
+        nama: document.getElementById('namaPelanggan').value.trim(),
+        whatsapp: document.getElementById('nomorWhatsApp').value.trim(),
+        motor: document.getElementById('kendaraan').value.trim(),
+        tanggal: document.getElementById('tanggalBooking').value,
+        layanan: document.getElementById('jenisLayanan').value.trim(),
+        keluhan: document.getElementById('detailKeluhan').value.trim()
+      };
+
+
+      // Menonaktifkan tombol agar tidak terjadi pengiriman ganda
+      tombolSubmit.disabled = true;
+      tombolSubmit.textContent = 'Menyimpan Data Servis...';
+
+
+      // Mengirim data ke fungsi simpanPesanan() di Code.gs
+      google.script.run
+
+        // Jika penyimpanan berhasil
+        .withSuccessHandler(function(respons) {
+
+          // Menampilkan pesan sukses
+          pesanSukses.textContent = respons;
+
+          // Mengosongkan seluruh formulir
+          form.reset();
+
+          // Menghapus seluruh pesan error
+          fields.forEach(function(field) {
+            hapusError(field);
+          });
+
+          // Memperbarui tanggal minimal setelah formulir direset
+          document.getElementById('tanggalBooking').min = getTanggalHariIni();
+
+          // Mengembalikan status formulir
+          delete form.dataset.pernahDikirim;
+
+          // Mengaktifkan kembali tombol submit
+          tombolSubmit.disabled = false;
+          tombolSubmit.textContent = 'Kirim Data Servis';
+
+        })
+
+
+        // Jika terjadi kesalahan saat penyimpanan
+        .withFailureHandler(function(error) {
+
+          // Menampilkan pesan error dari server
+          pesanGagal.textContent =
+            error.message || 'Terjadi kesalahan saat menyimpan data servis.';
+
+          // Mengaktifkan kembali tombol submit
+          tombolSubmit.disabled = false;
+          tombolSubmit.textContent = 'Kirim Data Servis';
+
+        })
+
+        // Memanggil fungsi server dengan data formulir
+        .simpanPesanan(data);
+
+    });
+
+  </script>
+
+</body>
+</html>
