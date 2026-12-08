@@ -1,0 +1,408 @@
+
+<style>
+/* =====================================
+   1. PENGATURAN DASAR
+===================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #1e293b;
+  --primary-dark: #0f172a;
+  --accent: #f97316;
+  --accent-hover: #ea580c;
+  --background: #f1f5f9;
+  --white: #ffffff;
+  --text: #334155;
+  --text-muted: #64748b;
+  --border: #cbd5e1;
+  --error: #dc2626;
+  --success: #15803d;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--background);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+
+/* =====================================
+   2. HEADER
+===================================== */
+
+header {
+  background-color: var(--primary-dark);
+  color: var(--white);
+  padding: 25px 20px;
+  text-align: center;
+  border-bottom: 4px solid var(--accent);
+}
+
+.header-content {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+header h1 {
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+header p {
+  color: #cbd5e1;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+
+/* =====================================
+   3. LAYOUT UTAMA
+   Menggunakan Flexbox untuk memusatkan
+   kontainer formulir pada halaman.
+===================================== */
+
+main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px;
+}
+
+/* Kontainer formulir maksimal 640px */
+
+.form-container {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  background-color: var(--white);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.08);
+}
+
+
+/* =====================================
+   4. JUDUL FORMULIR
+===================================== */
+
+.form-heading {
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.form-heading h2 {
+  color: var(--primary-dark);
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+
+.form-heading p {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+
+/* =====================================
+   5. FIELD FORMULIR
+===================================== */
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--primary);
+  margin-bottom: 7px;
+}
+
+/* Styling input, select, dan textarea */
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Efek ketika input sedang dipilih */
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
+}
+
+/* Placeholder input */
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #94a3b8;
+}
+
+/* Mengatur textarea */
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+/* Mengatur select */
+
+.form-group select {
+  cursor: pointer;
+}
+
+
+/* =====================================
+   6. VALIDASI DAN PESAN ERROR
+===================================== */
+
+/* Border merah ketika input tidak valid */
+
+.form-group .input-error {
+  border-color: var(--error);
+  background-color: #fef2f2;
+}
+
+/* Efek fokus pada input yang error */
+
+.form-group .input-error:focus {
+  border-color: var(--error);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+/* Pesan error di bawah masing-masing field */
+
+.error-message {
+  display: block;
+  color: var(--error);
+  font-size: 12px;
+  margin-top: 5px;
+  line-height: 1.4;
+  min-height: 0;
+}
+
+
+/* =====================================
+   7. NOTIFIKASI SUKSES DAN GAGAL
+===================================== */
+
+/* Kotak pesan sukses */
+
+.success-message {
+  display: block;
+  background-color: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+  border-left: 4px solid var(--success);
+  padding: 12px 15px;
+  margin-bottom: 15px;
+  border-radius: 7px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* Kotak pesan gagal */
+
+.error-notice {
+  display: block;
+  background-color: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+  border-left: 4px solid var(--error);
+  padding: 12px 15px;
+  margin-bottom: 15px;
+  border-radius: 7px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* Menyembunyikan notifikasi ketika belum ada pesan */
+
+.success-message:empty,
+.error-notice:empty {
+  display: none;
+}
+
+
+/* =====================================
+   8. TOMBOL SUBMIT
+===================================== */
+
+button[type="submit"] {
+  width: 100%;
+  padding: 14px;
+  background-color: var(--accent);
+  color: var(--white);
+  font-size: 15px;
+  font-weight: bold;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+button[type="submit"]:hover {
+  background-color: var(--accent-hover);
+}
+
+button[type="submit"]:active {
+  transform: scale(0.99);
+}
+
+/* Tombol ketika proses pengiriman berlangsung */
+
+button[type="submit"]:disabled {
+  background-color: #94a3b8;
+  cursor: not-allowed;
+  transform: none;
+}
+
+
+/* =====================================
+   9. KETERANGAN FORMULIR
+===================================== */
+
+.required-info {
+  color: var(--text-muted);
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+
+/* =====================================
+   10. FOOTER
+===================================== */
+
+footer {
+  background-color: var(--primary-dark);
+  color: #cbd5e1;
+  text-align: center;
+  padding: 18px 15px;
+  font-size: 12px;
+}
+
+
+/* =====================================
+   11. RESPONSIVE DESIGN
+   Menyesuaikan tampilan pada layar HP
+   dengan lebar maksimal 480px.
+===================================== */
+
+@media (max-width: 480px) {
+
+  body {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  header {
+    padding: 20px 15px;
+  }
+
+  header h1 {
+    font-size: 23px;
+  }
+
+  header p {
+    font-size: 13px;
+  }
+
+  /* Mengurangi jarak agar sesuai layar HP */
+
+  main {
+    padding: 20px 12px;
+  }
+
+  .form-container {
+    width: 100%;
+    max-width: 640px;
+    padding: 20px 16px;
+    border-radius: 9px;
+  }
+
+  .form-heading {
+    margin-bottom: 20px;
+  }
+
+  .form-heading h2 {
+    font-size: 20px;
+  }
+
+  .form-heading p {
+    font-size: 13px;
+  }
+
+  /* Memperbesar area sentuh input */
+
+  .form-group {
+    margin-bottom: 16px;
+  }
+
+  .form-group label {
+    font-size: 14px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    font-size: 16px;
+    padding: 12px;
+    min-height: 46px;
+  }
+
+  .form-group textarea {
+    min-height: 110px;
+  }
+
+  .error-message {
+    font-size: 12px;
+  }
+
+  /* Tombol lebih mudah disentuh */
+
+  button[type="submit"] {
+    min-height: 48px;
+    font-size: 15px;
+    padding: 13px;
+  }
+
+  .success-message,
+  .error-notice {
+    font-size: 13px;
+    padding: 11px;
+  }
+
+  footer {
+    padding: 15px 10px;
+    font-size: 11px;
+  }
+
+}
+</style>
